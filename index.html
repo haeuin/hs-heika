@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101113">
+  <title>Heika Tools</title>
+  <link rel="preload" href="./assets/fonts/oafedo-chill.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // Halaman pengunjung dan panel developer memakai satu index.html.
+    // Panel developer hanya dimuat bila alamatnya memakai ?devloper=heikaeunl (setelah itu tetap wajib login akun Developer).
+    (function () {
+      var dev = new URLSearchParams(location.search).get("devloper") === "heikaeunl";
+      var files = ["config", "tools-meta", "api", "ui", "auth", "chat-ui"].concat(dev ? ["dev"] : ["tools-ui", "app"]);
+      if (dev) { document.title = "Heika Tools Developer"; document.body.className = "dev-mode"; }
+      files.forEach(function (f) { document.write('<script src="./assets/' + f + '.js"><\/script>'); });
+    })();
+  </script>
+</body>
+</html>
