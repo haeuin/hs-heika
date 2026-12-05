@@ -3,7 +3,7 @@
    (Setting > Link API) atau dengan membuka halaman memakai ?api=https://link-api-baru
    BOT_NUMBER = nomor bot WhatsApp; tombol "Cek hasilnya" membuka chat ke nomor ini. */
 (function () {
-  var remote = "http://us4.nodaroo.fun:26889";
+  var remote = "https://api.haeuin.my.id";
   var host = "";
   try { host = location.hostname; } catch (e) {}
   var local = host === "localhost" || host === "127.0.0.1";
